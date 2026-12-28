@@ -1,0 +1,17 @@
+{
+  "name": "校园风险提醒",
+  "short_name": "风险提醒",
+  "description": "每天自动提醒校园网络风险，可疑通知一粘就能判真假",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a6ae0",
+  "theme_color": "#1a6ae0",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
