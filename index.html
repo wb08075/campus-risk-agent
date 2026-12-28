@@ -83,6 +83,15 @@
                 background:#e8f0ff; color:#1440b8; font-size:13px; }
   .installBar button { margin:0 0 0 auto; padding:7px 14px; font-size:13px; flex:none; }
   .streak b { color:#3370ff; font-size:20px; font-weight:700; margin:0 2px; }
+  .guide { position:fixed; inset:0; background:rgba(6,20,45,.55); display:none; align-items:center;
+           justify-content:center; z-index:99; padding:20px; }
+  .guide.show { display:flex; }
+  .guide .box { background:#fff; border-radius:16px; padding:20px 18px; max-width:360px; width:100%;
+                box-shadow:0 12px 40px rgba(0,0,0,.28); }
+  .guide h3 { margin:0 0 10px; font-size:16px; color:#1a6ae0; }
+  .guide ol { margin:0 0 14px; padding-left:20px; line-height:1.9; font-size:14px; color:#333; }
+  .guide button { width:100%; padding:11px; border:0; border-radius:10px; background:#1a6ae0;
+                  color:#fff; font-size:15px; }
 </style>
 </head>
 <body>
@@ -94,9 +103,16 @@
       <div class="sub">每天自己来提醒你 · 可疑通知一粘就知真假</div>
     </div>
   </div>
-  <div class="installBar" id="installBar">
-    <span>把这个提醒装到手机桌面</span>
-    <button onclick="doInstall()">安装到桌面</button>
+  <div class="installBar" id="installBar" style="display:flex">
+    <span>装到手机桌面，点开就像 App</span>
+    <button onclick="doInstall()">怎么装</button>
+  </div>
+  <div class="guide" id="guide">
+    <div class="box">
+      <h3 id="guideTitle">装到手机桌面</h3>
+      <ol id="guideList"></ol>
+      <button onclick="document.getElementById('guide').classList.remove('show')">知道了</button>
+    </div>
   </div>
   <div class="streak" id="streak">连胜加载中…</div>
 
@@ -293,12 +309,43 @@ window.addEventListener('beforeinstallprompt', function (e) {
   if (bar) bar.style.display = 'flex';
 });
 function doInstall() {
-  if (!_installEvent) return;
-  _installEvent.prompt();
-  _installEvent.userChoice.then(function () {
-    _installEvent = null;
-    document.getElementById('installBar').style.display = 'none';
-  });
+  if (_installEvent) {
+    _installEvent.prompt();
+    _installEvent.userChoice.then(function () {
+      _installEvent = null;
+      document.getElementById('installBar').style.display = 'none';
+    });
+    return;
+  }
+  showGuide();
+}
+function showGuide() {
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var chrome = ua.indexOf('Chrome/') >= 0 && !/EdgA|EdgiOS|OPR|MQQBrowser|UCBrowser|HuaweiBrowser|MiuiBrowser|VivoBrowser|HeyTapBrowser|Quark/i.test(ua);
+  var t = document.getElementById('guideTitle');
+  var l = document.getElementById('guideList');
+  if (ios) {
+    t.textContent = '苹果手机这样装';
+    l.innerHTML = '<li>用 <b>Safari</b> 打开本页</li>'
+      + '<li>点屏幕底部中间的「分享」按钮</li>'
+      + '<li>往下滑，选「添加到主屏幕」→ 右上角「添加」</li>';
+  } else if (chrome) {
+    t.textContent = '安卓手机这样装';
+    l.innerHTML = '<li>点浏览器右上角 <b>⋮</b> 菜单</li>'
+      + '<li>选「<b>安装应用</b>」（有的写「添加到主屏幕」）</li>'
+      + '<li>确认后桌面出现蓝盾图标，点开是全屏无地址栏的</li>';
+  } else {
+    t.textContent = '这个浏览器不支持装到桌面';
+    l.innerHTML = '<li>你现在用的（微信 / QQ / 部分手机自带浏览器）不支持安装</li>'
+      + '<li>记下网址：<b>wb08075.github.io/campus-risk-agent</b></li>'
+      + '<li>换成 <b>Chrome</b> 打开，再点右上角 ⋮ →「安装应用」</li>';
+  }
+  document.getElementById('guide').classList.add('show');
+}
+if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+  const _bar = document.getElementById('installBar');
+  if (_bar) _bar.style.display = 'none';
 }
 window.addEventListener('appinstalled', function () {
   const bar = document.getElementById('installBar');
