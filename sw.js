@@ -23,7 +23,7 @@ self.addEventListener('fetch', function (e) {
   e.respondWith(
     fetch(req).then(function (r) {
       if (r && r.status === 200 &&
-          (/\/$/.test(url.pathname) || /\.(html|png|ico|webmanifest)$/.test(url.pathname))) {
+          (url.pathname === '/' || /\.(png|ico|webmanifest)$/.test(url.pathname))) {
         const cp = r.clone();
         caches.open(CACHE).then(function (c) { c.put(req, cp); });
       }
