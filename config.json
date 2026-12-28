@@ -1,0 +1,14 @@
+{
+  "port": 8000,
+  "push_hour": 7,
+  "push_minute": 30,
+  "webhook_url": "",
+  "enable_schedule": false,
+  "enable_desktop": false,
+  "push_key": "",
+  "llm": {
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "model": "glm-4-flash",
+    "api_key": ""
+  }
+}
