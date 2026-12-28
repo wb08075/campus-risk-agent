@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script>window.API="https://1585735469-9cr87frdgb.ap-guangzhou.tencentscf.com";var API=window.API;</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>校园风险提醒</title>
+<meta name="theme-color" content="#1a6ae0">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="校园风险提醒">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Microsoft YaHei",sans-serif;
+         background:linear-gradient(180deg,#e8f0ff 0,#f5f6f8 320px,#f5f6f8 100%);
+         color:#1f2329; -webkit-tap-highlight-color:transparent;
+         -webkit-text-size-adjust:100%; overscroll-behavior-y:contain; }
+  button, .scene, .opt { touch-action:manipulation; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 16px calc(44px + env(safe-area-inset-bottom)); }
+  .hero { display:flex; align-items:center; gap:14px; margin:0 -16px 18px;
+          padding:calc(24px + env(safe-area-inset-top)) 18px 22px;
+          background:linear-gradient(135deg,#1440b8 0,#3370ff 58%,#63a2ff 100%); color:#fff; }
+  .hero img { width:56px; height:56px; flex:none; object-fit:contain;
+              filter:drop-shadow(0 3px 8px rgba(0,0,0,.22)); }
+  .hero h1 { font-size:19px; margin:0 0 5px; color:#fff; letter-spacing:.3px; }
+  .hero .sub { color:rgba(255,255,255,.84); margin:0; font-size:12.5px; line-height:1.5; }
+  h1 { font-size:19px; margin:8px 0 4px; }
+  .sub { color:#8a9099; font-size:13px; margin-bottom:16px; }
+  .card { background:#fff; border-radius:14px; padding:16px 16px 18px; margin-bottom:14px;
+          box-shadow:0 2px 10px rgba(24,60,140,.06), 0 1px 2px rgba(0,0,0,.03); }
+  .card h2 { font-size:14px; margin:0 0 12px; color:#3370ff; letter-spacing:.2px; }
+  textarea { width:100%; min-height:96px; padding:11px 12px; font-size:14px; line-height:1.6;
+             border:1px solid #dde0e4; border-radius:10px; resize:vertical; background:#fbfcfe; }
+  textarea:focus { outline:none; border-color:#3370ff; background:#fff; }
+  button { margin-top:10px; padding:10px 20px; font-size:14px; border:0; border-radius:10px;
+           background:#3370ff; color:#fff; cursor:pointer; box-shadow:0 2px 6px rgba(51,112,255,.24); }
+  button:active { transform:translateY(1px); }
+  button.ghost { background:#eef2f9; color:#3370ff; margin-left:8px; box-shadow:none; }
+  .bubble { font-size:14px; line-height:1.75; white-space:pre-wrap; word-break:break-word; }
+  .bubble.me { background:#3370ff; color:#fff; padding:10px 13px; border-radius:14px 14px 4px 14px;
+               max-width:84%; margin:12px 0 10px auto; width:fit-content; }
+  .bubble.them { background:#f2f5fa; padding:12px 14px; border-radius:14px 14px 14px 4px;
+                 display:flex; gap:10px; align-items:flex-start; margin:0 0 6px; }
+  .bubble.them img.mood { width:44px; height:44px; flex:none; object-fit:contain; }
+  .bubble.them .txt { flex:1; }
+  .verdict { font-size:22px; font-weight:700; margin:14px 0 8px; }
+  .v-真 { color:#1a9c5b; } .v-存疑 { color:#d9822b; } .v-假 { color:#d93a3a; }
+  ol { padding-left:20px; margin:6px 0; }
+  li { font-size:14px; line-height:1.75; }
+  .path { font-size:14px; background:#f2f6ff; border-radius:6px; padding:8px 10px; margin-top:10px; }
+  pre { font-size:14px; line-height:1.85; margin:0; white-space:pre-wrap;
+        font-family:inherit; }
+  .tip { font-size:12px; color:#8a9099; margin-top:10px; }
+  .say { background:#f2f5fa; border-radius:14px 14px 14px 4px; padding:11px 13px; font-size:15px;
+         line-height:1.75; margin:16px 0 10px; }
+  .say::before { content:'对方'; display:block; font-size:11px; color:#8a9099; margin-bottom:5px; }
+  .endRow { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .endRow img { width:46px; height:46px; flex:none; object-fit:contain; }
+  .opt { display:block; width:100%; text-align:left; background:#fff; color:#1f2329;
+         border:1px solid #e2e7ef; margin:8px 0; padding:11px 13px; font-size:14px;
+         border-radius:10px; box-shadow:none; }
+  .opt:hover { border-color:#3370ff; background:#f7faff; }
+  .fb { font-size:13px; color:#8a9099; margin-top:8px; line-height:1.75; }
+  #sceneList button { margin:6px 6px 0 0; }
+  #sceneList { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .scene { display:flex; align-items:center; gap:10px; padding:8px 10px 8px 8px; margin:0;
+           background:#fff; border:1px solid #e6e9ee; border-radius:10px; text-align:left;
+           color:#1f2329; font-size:13px; line-height:1.35; cursor:pointer; }
+  .scene:hover { border-color:#3370ff; }
+  .scene img { width:46px; height:46px; border-radius:8px; object-fit:cover; flex:none; }
+  .dlgImg { width:100%; max-height:150px; object-fit:cover; border-radius:8px; margin-bottom:10px; }
+  .who { display:flex; align-items:center; gap:10px; margin:0 0 10px; }
+  .who img { width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; }
+  .who b { display:block; font-size:14px; }
+  .who span { display:block; font-size:12px; color:#8a9099; }
+  @media (max-width:480px) { #sceneList { grid-template-columns:1fr; } }
+  .streak { font-size:13px; color:#8a9099; margin:-6px 0 14px; }
+  .installBar { display:none; align-items:center; gap:10px; margin:0 -16px 14px; padding:11px 18px;
+                background:#e8f0ff; color:#1440b8; font-size:13px; }
+  .installBar button { margin:0 0 0 auto; padding:7px 14px; font-size:13px; flex:none; }
+  .streak b { color:#3370ff; font-size:20px; font-weight:700; margin:0 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="./img/mood_happy.png" alt="风险提醒">
+    <div>
+      <h1>校园网络风险提醒</h1>
+      <div class="sub">每天自己来提醒你 · 可疑通知一粘就知真假</div>
+    </div>
+  </div>
+  <div class="installBar" id="installBar">
+    <span>把这个提醒装到手机桌面</span>
+    <button onclick="doInstall()">安装到桌面</button>
+  </div>
+  <div class="streak" id="streak">连胜加载中…</div>
+
+  <div class="card">
+    <h2>今日风险卡（每天自动推送）</h2>
+    <pre id="card">加载中…</pre>
+    <div class="tip" id="pushTip"></div>
+  </div>
+
+  <div class="card">
+    <h2>验一条通知</h2>
+    <textarea id="input" placeholder="例：校园卡状态异常，请在2小时内点击链接重新验证……"></textarea>
+    <button onclick="check()">判断</button>
+    <button class="ghost" onclick="fill()">试个样例</button>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>问一句</h2>
+    <div class="who">
+      <img src="./img/mascot.png" alt="风险提醒">
+      <div><b>风险提醒</b><span>校园网络安全助手 · 在线</span></div>
+    </div>
+    <textarea id="q" style="min-height:56px" placeholder="例：验证码能发给别人吗"></textarea>
+    <button onclick="ask()">问它</button>
+    <button class="ghost" onclick="fillQ()">常问的问题</button>
+    <div id="ans"></div>
+  </div>
+
+  <div class="card">
+    <h2>情景演练（三步走完，看你稳不稳）</h2>
+    <div class="tip">选一个场景，对方先开口，你只负责选怎么办。</div>
+    <div id="sceneList"></div>
+    <div id="dlg" style="display:none">
+      <img class="dlgImg" id="dlgImg" src="" alt="">
+      <div class="say" id="dlgSay"></div>
+      <div id="dlgOpts"></div>
+      <div id="dlgFb" class="fb"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function loadCard() {
+  const r = await fetch(API+'/api/card'); const d = await r.json();
+  document.getElementById('card').textContent = d.card;
+}
+async function check() {
+  const text = document.getElementById('input').value.trim();
+  if (!text) return;
+  const r = await fetch(API+'/api/check', {method:'POST', headers:{'Content-Type':'application/json'},
+                                       body: JSON.stringify({text})});
+  const d = await r.json();
+  if (!d.ok) { document.getElementById('result').innerHTML = '<p>' + d.error + '</p>'; return; }
+  let html = '<div class="verdict v-' + d.verdict + '">' + d.verdict + '</div><ol>';
+  for (const x of d.reasons) html += '<li>' + x + '</li>';
+  html += '</ol><div class="path">核实路径：' + d.channel + '</div>';
+  document.getElementById('result').innerHTML = html;
+}
+function fill() {
+  document.getElementById('input').value =
+    '校园卡状态异常，请在2小时内点击 http://xyk-verify.top 重新验证';
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+async function ask() {
+  const q = document.getElementById('q').value.trim();
+  if (!q) return;
+  const box = document.getElementById('ans');
+  box.innerHTML = '<div class="bubble me">' + esc(q) + '</div>'
+    + '<div class="bubble them"><img class="mood" src="./img/mood_think.png" alt="">'
+    + '<div class="txt">正在想…</div></div>';
+  let d;
+  try {
+    const r = await fetch(API+'/api/ask', {method:'POST', headers:{'Content-Type':'application/json'},
+                                       body: JSON.stringify({q})});
+    d = await r.json();
+  } catch (e) {
+    box.innerHTML = '<div class="bubble me">' + esc(q) + '</div>'
+      + '<div class="bubble them"><img class="mood" src="./img/mood_shrug.png" alt="">'
+      + '<div class="txt">网络没通，稍后再问一次</div></div>';
+    return;
+  }
+  const mood = {warn:'mood_warn', happy:'mood_happy', shrug:'mood_shrug',
+                think:'mood_think', ok:'mood_ok', idea:'mood_idea'}[d.mood || 'happy'] || 'mood_happy';
+  let txt = '';
+  if (!d.ok) txt = esc(d.error);
+  else {
+    if (d.source === 'llm') txt += '<div class="tip" style="margin:0 0 6px">规则库里没有这条，现场答的</div>';
+    else if (d.matched) txt += '<div class="tip" style="margin:0 0 6px">对应：' + esc(d.matched) + '</div>';
+    txt += esc(d.answer);
+  }
+  box.innerHTML = '<div class="bubble me">' + esc(q) + '</div>'
+    + '<div class="bubble them"><img class="mood" src="./img/' + mood + '.png" alt="">'
+    + '<div class="txt">' + txt + '</div></div>';
+}
+function fillQ() {
+  document.getElementById('q').value = '验证码能发给别人吗';
+}
+const dl = {id:'', node:'', score:0, full:0};
+async function loadScenes() {
+  const r = await fetch(API+'/api/dialog/list'); const d = await r.json();
+  const box = document.getElementById('sceneList');
+  box.innerHTML = '';
+  d.scenes.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'scene';
+    b.innerHTML = '<img src="./img/' + s.img + '" alt=""><span>' + s.title + '</span>';
+    b.onclick = () => startScene(s.id);
+    box.appendChild(b);
+  });
+}
+async function startScene(id) {
+  const r = await fetch(API+'/api/dialog/start', {method:'POST',
+    headers:{'Content-Type':'application/json'}, body: JSON.stringify({id: id})});
+  const d = await r.json();
+  if (!d.ok) return;
+  dl.id = id; dl.node = d.node.id; dl.score = 0; dl.full = d.full;
+  document.getElementById('dlg').style.display = 'block';
+  const im = document.getElementById('dlgImg');
+  if (d.scene.img) { im.src = './img/' + d.scene.img; im.style.display = 'block'; }
+  else { im.style.display = 'none'; }
+  document.getElementById('dlgFb').textContent = d.scene.brief;
+  drawNode(d.node);
+}
+function drawNode(n) {
+  document.getElementById('dlgSay').textContent = n.say;
+  const box = document.getElementById('dlgOpts');
+  box.innerHTML = '';
+  if (n.ending) {
+    const good = dl.full > 0 && dl.score >= Math.ceil(dl.full * 0.75);
+    const fb = document.getElementById('dlgFb');
+    fb.innerHTML = '<div class="endRow"><img src="./img/' + (good ? 'mood_ok' : 'mood_shrug') + '.png" alt="">'
+      + '<span>得分 ' + dl.score + ' / ' + dl.full + '　' + esc(n.tip) + '</span></div>';
+    fb.className = 'fb';
+    const again = document.createElement('button');
+    again.className = 'ghost';
+    again.textContent = '收起，换一个场景';
+    again.onclick = () => { document.getElementById('dlg').style.display = 'none'; };
+    box.appendChild(again);
+    return;
+  }
+  n.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = (i + 1) + '. ' + o.text;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+}
+async function choose(i) {
+  const r = await fetch(API+'/api/dialog/step', {method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({id: dl.id, node: dl.node, choice: i, score: dl.score})});
+  const d = await r.json();
+  if (!d.ok) return;
+  dl.node = d.node.id; dl.score = d.score;
+  if (d.feedback && !d.node.ending) document.getElementById('dlgFb').textContent = d.feedback;
+  drawNode(d.node);
+}
+async function loadStreak() {
+  const r = await fetch(API+'/api/streak'); const d = await r.json();
+  const box = document.getElementById('streak');
+  box.innerHTML = '已连续 <b>' + d.info.count + '</b> 天看过提醒 · 累计 ' + d.info.total + ' 天';
+  if (d.info.checked) {
+    const s = document.createElement('span');
+    s.style.marginLeft = '10px';
+    s.textContent = '今天已打卡';
+    box.appendChild(s);
+  } else {
+    const btn = document.createElement('button');
+    btn.className = 'ghost';
+    btn.style.marginLeft = '10px';
+    btn.textContent = '今天看过了';
+    btn.onclick = async () => {
+      await fetch(API+'/api/streak/check', {method:'POST',
+        headers:{'Content-Type':'application/json'}, body:'{}'});
+      loadStreak();
+    };
+    box.appendChild(btn);
+  }
+}
+loadScenes();
+loadStreak();
+loadCard();
+
+/* ---------- 装成 App（PWA）：注册 service worker + 安装按钮 ---------- */
+let _installEvent = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  _installEvent = e;
+  const bar = document.getElementById('installBar');
+  if (bar) bar.style.display = 'flex';
+});
+function doInstall() {
+  if (!_installEvent) return;
+  _installEvent.prompt();
+  _installEvent.userChoice.then(function () {
+    _installEvent = null;
+    document.getElementById('installBar').style.display = 'none';
+  });
+}
+window.addEventListener('appinstalled', function () {
+  const bar = document.getElementById('installBar');
+  if (bar) bar.style.display = 'none';
+});
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
